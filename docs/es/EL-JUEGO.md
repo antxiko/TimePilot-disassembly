@@ -17,7 +17,7 @@ con joystick o con teclado. La tecla que se pulse decide las dos cosas a la vez
 
 Si no se toca nada, arranca la demo. Y la demo no lleva un guión grabado: el
 "joystick" sale de leer **el propio código del cartucho**, con el registro R
-como azar. Está contado en [Hallazgos](HALLAZGOS.html).
+como azar. Está contado en [Hallazgos](CURIOSIDADES.html).
 
 ## La pantalla de partida
 

@@ -201,13 +201,7 @@ class TestListado(unittest.TestCase):
 class TestWeb(unittest.TestCase):
     """La web es bilingue y se genera: lo que se vigila es que no se separe."""
 
-    PAGINAS = [("GETTING-STARTED.md", "EMPEZAR.md"),
-               ("THE-GAME.md", "EL-JUEGO.md"),
-               ("THE-CARTRIDGE.md", "EL-CARTUCHO.md"),
-               ("THE-CODE.md", "EL-CODIGO.md"),
-               ("FINDINGS.md", "HALLAZGOS.md"),
-               ("IN-THE-EMULATOR.md", "EN-EL-EMULADOR.md"),
-               ("OPEN-QUESTIONS.md", "PREGUNTAS-ABIERTAS.md")]
+    PAGINAS = [('THE-GAME.md', 'EL-JUEGO.md'), ('THE-PICTURES.md', 'LAS-IMAGENES.md'), ('THE-MUSIC.md', 'LA-MUSICA.md'), ('CURIOSITIES.md', 'CURIOSIDADES.md'), ('UNDER-THE-HOOD.md', 'POR-DENTRO.md')]
 
     def test_cada_pagina_tiene_su_pareja_en_el_otro_idioma(self):
         for en, es in self.PAGINAS:
@@ -228,7 +222,7 @@ class TestWeb(unittest.TestCase):
                                      "%s nombra %s" % (fn, juego))
 
     def test_las_herramientas_de_la_web_no_hablan_de_otro_juego(self):
-        for fn in ("make_web.py", "md2html.py", "graficos.py"):
+        for fn in ("contenido_web.py", "contenido_web.py", "graficos.py"):
             with open(os.path.join(RAIZ, "tools", fn), encoding="utf-8") as f:
                 texto = f.read()
             for juego in OTROS_JUEGOS:
@@ -236,7 +230,7 @@ class TestWeb(unittest.TestCase):
                                  % (fn, juego))
 
     def test_la_portada_publica_las_cifras_del_arbol(self):
-        with open(os.path.join(RAIZ, "tools", "make_web.py"),
+        with open(os.path.join(RAIZ, "tools", "contenido_web.py"),
                   encoding="utf-8") as f:
             texto = f.read()
         self.assertIn("CODIGO = 8911", texto)

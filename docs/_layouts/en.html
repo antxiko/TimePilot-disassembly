@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The music — Time Pilot (1983)</title>
+<title>{{ page.title }} — Time Pilot (1983)</title>
 <style>
 :root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
   --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
@@ -82,20 +82,6 @@ footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
 .galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
 audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
 </style>
-<div class="w"><nav class="top"><a href="index.html">Home</a><a href="GETTING-STARTED.html">Start</a><a href="THE-GAME.html">The game</a><a href="THE-CARTRIDGE.html">The cartridge</a><a href="THE-CODE.html">The code</a><a href="THE-MUSIC.html" style=color:var(--tinta)>The music</a><a href="FINDINGS.html">Findings</a><a href="IN-THE-EMULATOR.html">In the emulator</a><a href="OPEN-QUESTIONS.html">Open questions</a><a href="es/LA-MUSICA.html" style="margin-left:auto;color:var(--oro)">Castellano</a></nav>
-<h1 id="the-music">The music</h1>
-<p>Everything you hear here comes from running the cartridge&#x27;s own sound engine (<code>PASO_DE_CANAL</code>, 0x4160, once per channel from the interrupt, and the tracks each routine points the channel records at, 0xE020, 0xE028 and 0xE030) on an emulated Z80, frame by frame at 60 per second, just as the game calls it. What the engine writes to the PSG is turned into sound with an AY-3-8910 (<code>tools/musica.py</code>). Each MP3 is the whole piece up to where it starts again, plus 8 seconds of the repeat fading out; those that do not repeat end where the engine ends.</p>
-<h2 id="checked-against-openmsx">Checked against openMSX</h2>
-<p>The PSG writes have been compared frame by frame with those of openMSX (C-BIOS MSX1 japonés). In every frame the PSG ends up the same:</p>
-<ul><li>the start-up tune, whole, 332 frames;</li><li>the new-era tune, whole, 188 frames.</li></ul>
-<p>The timbre is not checked: it is a textbook AY-3-8910, not a recording of the emulator. The probes are <code>tools/omsx_psg.tcl</code> and <code>tools/coteja_psg.py</code>.</p>
-<h2 id="how-a-piece-plays">How a piece plays</h2>
-<p>This game has no routine that takes a sound number: whoever wants something to play writes the pointer to its track into a channel record, and <code>PASO_DE_CANAL</code> reads it note by note. Each record is eight bytes: pointer, what is left of the note, the channel&#x27;s PSG register (0, 2 or 4), the volume... The start-up tune takes all three channels; the era tune, one. The player does not run in the demo. The openMSX check was done by writing those same records during play and comparing what the PSG receives from then on. The engine does not write the PSG mixer except for noise: start-up leaves it set, and here it starts from the same value, 0xB8.</p>
-<h2 id="the-tunes">The tunes</h2>
-<p><b>The start-up tune</b> (0x01)</p>
-<p>Asked for by <code>MUSICA_DE_ARRANQUE</code> (0x43FC): tres canales, programas de 0x7A83, 0x7ADB y 0x7B33; lasts 5.5 s.</p>
-<audio controls preload="none" src="audio/musica_01.mp3?v=0be7b5fc"></audio>
-<p><b>The new-era tune</b> (0x02)</p>
-<p>Asked for by <code>CAMBIA_DE_EPOCA</code> (0x484A): un canal, programa de 0x7B94; lasts 3.1 s.</p>
-<audio controls preload="none" src="audio/musica_02.mp3?v=bb1a2e39"></audio>
+<div class="w"><nav class="top"><a href="index.html"{% if page.name == "index.md" %} style=color:var(--tinta){% endif %}>Home</a><span style="opacity:.35">|</span><a href="THE-GAME.html"{% if page.name == "THE-GAME.md" %} style=color:var(--tinta){% endif %}>The game</a><a href="THE-PICTURES.html"{% if page.name == "THE-PICTURES.md" %} style=color:var(--tinta){% endif %}>What the cartridge draws</a><a href="THE-MUSIC.html"{% if page.name == "THE-MUSIC.md" %} style=color:var(--tinta){% endif %}>The music</a><span style="opacity:.35">|</span><a href="CURIOSITIES.html"{% if page.name == "CURIOSITIES.md" %} style=color:var(--tinta){% endif %}>Curiosities</a><span style="opacity:.35">|</span><a href="UNDER-THE-HOOD.html"{% if page.name == "UNDER-THE-HOOD.md" %} style=color:var(--tinta){% endif %}>Under the hood</a><a href="es/{% case page.name %}{% when "THE-GAME.md" %}EL-JUEGO.html{% when "THE-PICTURES.md" %}LAS-IMAGENES.html{% when "THE-MUSIC.md" %}LA-MUSICA.html{% when "CURIOSITIES.md" %}CURIOSIDADES.html{% when "UNDER-THE-HOOD.md" %}POR-DENTRO.html{% else %}index.html{% endcase %}" style="margin-left:auto;color:var(--oro)">Castellano</a></nav>
+{{ content }}
 <footer><p><em>Time Pilot</em> was published by Konami for the MSX; its catalogue number is RC-703 and the cartridge itself signs <b>&copy;KONAMI 1983</b> twice, in its own font: under the title and at the foot of the scoreboard. There are no credits and no initials anywhere in the binary. All rights in the game remain with their holders. This is preservation, study and documentation work.</p></footer></div>

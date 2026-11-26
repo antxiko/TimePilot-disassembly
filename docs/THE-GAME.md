@@ -17,7 +17,7 @@ joystick or with keyboard. Whichever key you press decides both things at once
 
 If nothing is touched, the attract mode starts. And it does not carry a recorded
 script: its "joystick" comes from reading **the cartridge's own code**, with the
-R register as the randomness. It is told in [Findings](FINDINGS.html).
+R register as the randomness. It is told in [Findings](CURIOSITIES.html).
 
 ## The game screen
 
